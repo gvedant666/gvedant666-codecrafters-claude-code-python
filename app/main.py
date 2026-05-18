@@ -48,7 +48,7 @@ def main():
         tool_call = chat.choices[0].message.tool_calls[0]
         if tool_call.function.name == "Read":
             tool_args = tool_call.function.arguments
-            file_name = tool_args.get("file_path")
+            file_name = json.loads(tool_args).get("file_path")
             with open(file_name, "r") as f:
                 file_contents = f.read()
                 print(file_contents)
@@ -57,6 +57,8 @@ def main():
         print(chat.choices[0].message.content)
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
+    chat_dir = chat.model_dump()
+    print(json.dumps(chat_dir, indent=2), file=sys.stderr)
 
 
 
