@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import sys
 
@@ -46,17 +47,17 @@ def main():
     if chat.choices[0].message.tool_calls:
         tool_call = chat.choices[0].message.tool_calls[0]
         if tool_call.function.name == "Read":
-            file_name = tool_call.function.arguments["file_path"]
+            arguments = json.loads(tool_call.arguments)
+            file_name = arguments["file_path"]
             with open(file_name, "r") as f:
                 file_contents = f.read()
-                chat = client.chat.completions.create(
-                    model="anthropic/claude-haiku-4.5",
-                    messages=[{"role": "user", "content": file_contents}]
-                )
+                print(file_contents)
+
+    else:
+        print(chat.choices[0].message.content)
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
 
-    print(chat.choices[0].message.content)
 
 
 if __name__ == "__main__":
