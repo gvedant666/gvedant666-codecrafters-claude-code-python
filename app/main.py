@@ -60,6 +60,7 @@ def main():
     # Debugs
     # print("Logs from your program will appear here!", file=sys.stderr)
     print(" Arguments passed to the program:", args, file=sys.stderr)
+    print(" Inside File :", open(json.loads(args.p)["file_path"], "r").read(), file=sys.stderr)
     chat_dir = chat.model_dump()
     print(json.dumps(chat_dir, indent=2), file=sys.stderr)
 
