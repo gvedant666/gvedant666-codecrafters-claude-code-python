@@ -42,14 +42,20 @@ def main():
 
     if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
-
+    
+    if chat.choices[0].message.tool_calls:
+        tool_call = chat.choices[0].message.tool_calls[0]
+        if tool_call.function.name == "Read":
+            file_name = tool_call.function.arguments["file_path"]
+            with open(file_name, "r") as f:
+                file_contents = f.read()
+                chat = client.chat.completions.create(
+                    model="anthropic/claude-haiku-4.5",
+                    messages=[{"role": "user", "content": file_contents}]
+                )
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
-    # Debug: print the content of the first choice to stderr
-    print("Debug: content of the first choice:", file=sys.stderr)
-    print(chat.choices[0].message.content, file=sys.stderr)
 
-    # TODO: Uncomment the following line to pass the first stage
     print(chat.choices[0].message.content)
 
 
