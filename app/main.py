@@ -28,13 +28,6 @@ def main():
     print(response)
 
 
-    # Debugs
-    # print("Logs from your program will appear here!", file=sys.stderr)
-    print(" Arguments passed to the program:", args, file=sys.stderr)
-    chat_dir = response.model_dump()
-    print(json.dumps(chat_dir, indent=2), file=sys.stderr)
-
-
 
 if __name__ == "__main__":
     main()

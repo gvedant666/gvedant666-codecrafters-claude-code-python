@@ -11,7 +11,7 @@ def run_model(client : OpenAI, model : str, messages : list):
     for i in range(max_loop):
         chat = client.chat.completions.create(
             model = model,
-            messages = [message],
+            messages = [messages],
             tools = Tool_schema
         )
         if not chat.choices or len(chat.choices) == 0:
