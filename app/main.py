@@ -47,7 +47,7 @@ def main():
     if chat.choices[0].message.tool_calls:
         tool_call = chat.choices[0].message.tool_calls[0]
         if tool_call.function.name == "Read":
-            arguments = json.loads(tool_call.fucntion.arguments)
+            arguments = json.loads(tool_call.function.arguments)
             file_name = arguments["file_path"]
             with open(file_name, "r") as f:
                 file_contents = f.read()
