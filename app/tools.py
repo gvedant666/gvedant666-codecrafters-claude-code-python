@@ -64,10 +64,10 @@ Tool_schema = [
                     },
                     "contents": {
                     "type": "string",
-                    "description": "The contents to write to the file"
+                    "description": "The content to write to the file"
                     }
                 },
-                "required": ["file_path", "contents"]
+                "required": ["file_path", "content"]
             }
         }
     },
