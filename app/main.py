@@ -27,6 +27,10 @@ def main():
     
     print(response)
 
+    #debug
+    print(json.dumps(messages, indent=2))
+
+
 
 
 if __name__ == "__main__":
