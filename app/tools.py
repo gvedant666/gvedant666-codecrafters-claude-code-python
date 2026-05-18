@@ -11,13 +11,14 @@ def read_tool(args):
 def write_tool(args):
     data = json.loads(args)
     file_path = data.get("file_path")
-    contents = data.get("contents")
+    contents = data.get("content")
     if not file_path:
         raise RuntimeError("file_path argument is required for Write tool")
     if not contents:
         raise RuntimeError("contents argument is required for Write tool")
     with open(file_path, "w") as f:
         f.write(contents)
+    return f"Wrote to {file_path}"
 
 def bash_tool(args):
     command = json.loads(args).get("command")
