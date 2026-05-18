@@ -1,4 +1,4 @@
-import os
+import subprocess
 import json
 
 def read_tool(args):
@@ -24,7 +24,10 @@ def bash_tool(args):
     command = json.loads(args).get("command")
     if not command:
         raise RuntimeError("command argument is required for Bash tool")
-    return os.system(command)
+    result = subprocess.run(command, shell=True, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"Bash command failed with error: {result.stderr}")
+    return result.stdout
 
 Tool_mapping = {
     "Read": read_tool,
