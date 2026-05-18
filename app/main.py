@@ -45,6 +45,8 @@ def main():
 
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
+    # Debug: print the content of the first choice to stderr
+    print("Debug: content of the first choice:", file=sys.stderr)
     print(chat.choices[0].message.content, file=sys.stderr)
 
     # TODO: Uncomment the following line to pass the first stage
