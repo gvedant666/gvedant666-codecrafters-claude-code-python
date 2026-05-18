@@ -62,7 +62,7 @@ Tool_schema = [
                     "type": "string",
                     "description": "The path to the file to write to"
                     },
-                    "contents": {
+                    "content": {
                     "type": "string",
                     "description": "The content to write to the file"
                     }
