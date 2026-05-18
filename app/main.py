@@ -55,8 +55,11 @@ def main():
 
     else:
         print(chat.choices[0].message.content)
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
-    print("Logs from your program will appear here!", file=sys.stderr)
+
+
+    # Debugs
+    # print("Logs from your program will appear here!", file=sys.stderr)
+    print(" Arguments passed to the program:", args, file=sys.stderr)
     chat_dir = chat.model_dump()
     print(json.dumps(chat_dir, indent=2), file=sys.stderr)
 
