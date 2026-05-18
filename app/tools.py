@@ -25,12 +25,11 @@ def bash_tool(args):
         raise RuntimeError("command argument is required for Bash tool")
     return os.system(command)
 
-def Tool_mapping():
-    return {
-        "Read": read_tool,
-        "Write": write_tool,
-        "Bash": bash_tool
-    }
+Tool_mapping = {
+    "Read": read_tool,
+    "Write": write_tool,
+    "Bash": bash_tool
+}
 
 Tool_schema = [
     {
